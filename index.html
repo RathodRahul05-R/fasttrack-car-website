@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FASTTRACKSCAR CARE — Pure Electric Performance</title>
+  <meta name="description"
+    content="FASTTRACKSCAR CARE. Fictional electric car brand. A city in total blackout at night where the car's light is the only light in the world.">
+
+  <!-- Google Fonts: Archivo (Variable wdth 125), Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300..400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Scripts -->
+  <script src="config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <!-- Film Grain Canvas Overlay (Fixed, 3-4% opacity, no vignette, pointer-events: none) -->
+  <canvas id="film-grain" aria-hidden="true"></canvas>
+
+  <!-- Custom Headlight Cursor (Desktop fine pointer only) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <div class="cursor-dot"></div>
+    </div>
+    <div class="cursor-label" id="cursor-label"></div>
+  </div>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" aria-live="polite">
+    <div class="preloader-wordmark">FASTTRACKSCAR</div>
+    <div class="preloader-track">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
+    <div class="preloader-counter" id="preloader-counter">000</div>
+  </div>
+
+  <!-- Navigation Bar (Matching Image 1: TT logo, HOME, SERVICES ▾, RECLINERS, ABOUT, CONTACT, BOOK NOW, moon) -->
+  <nav id="navbar" aria-label="Main Navigation">
+    <div class="nav-left">
+      <a href="#" class="nav-brand-logo" data-cursor="FASTTRACKS" aria-label="FASTTRACKS Home">
+        <img src="assets/nav-tt-logo.webp" alt="FASTTRACKS Emblem" class="nav-logo-img">
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="#hero-wrapper" class="nav-item is-active" data-cursor="VIEW">HOME</a>
+      <a href="#lineup" class="nav-item" data-cursor="VIEW">SERVICES <span class="nav-arrow">▾</span></a>
+      <a href="#dismantle-wrapper" class="nav-item" data-cursor="VIEW">RECLINERS</a>
+      <a href="#statement-section" class="nav-item" data-cursor="VIEW">ABOUT</a>
+      <a href="#reserve" class="nav-item" data-cursor="VIEW">CONTACT</a>
+    </div>
+    <div class="nav-right">
+      <a href="#reserve" class="nav-btn-book" data-cursor="RESERVE">BOOK NOW</a>
+      <button class="nav-theme-toggle" aria-label="Theme toggle" data-cursor="VIEW">
+        <svg class="nav-moon-icon" viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+          <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =======================================================================
+         SECTION 1 — HERO (Pinned, ~600vh)
+         ======================================================================= -->
+    <section id="hero-wrapper" class="pinned-section">
+      <div class="sticky-stage" id="hero-stage">
+        <canvas id="hero-canvas" class="scrolly-canvas"></canvas>
+        <div id="hero-canvas-overlay"></div>
+
+        <!-- Left-Edge Telemetry HUD -->
+        <div class="hero-hud">
+          <div class="hud-group">
+            <span class="hud-label">CHAPTER</span>
+            <div class="hud-chapter-row">
+              <div class="hud-tick"></div>
+              <span class="hud-val" id="hud-chapter">01/04</span>
+            </div>
+          </div>
+          <div class="hud-group">
+            <span class="hud-label">SPEED</span>
+            <span class="hud-val" id="hud-speed">000 KM/H</span>
+          </div>
+          <div class="hud-group">
+            <span class="hud-label">DISTANCE</span>
+            <span class="hud-val" id="hud-distance">0.0 KM</span>
+          </div>
+        </div>
+
+        <!-- Text Chapters (Placed in empty upper sky, never overlapping the car) -->
+        <div class="hero-chapters-container">
+          <!-- Chapter 1 (0–12%) - Full-Width Brand Banner (Matching Image 1) -->
+          <div class="hero-chapter is-active hero-chapter-fullbanner" id="hero-ch-0">
+            <div class="hero-fullbanner-wrap">
+              <h1 class="visually-hidden">FASTTRACKS CAR CARE - JUBILEE HILLS, HYDERABAD - INDIA'S BIGGEST INSTANT CAR MODIFICATION STUDIO · EST. 2002</h1>
+              <img src="assets/hero-full-banner-2x.webp" alt="FASTTRACKS CAR CARE" class="hero-fullbanner-img">
+            </div>
+            <div class="hero-scroll-hint hero-ch0-hint">
+              <div class="hint-line"></div>
+              <span class="mono-hud">SCROLL TO WAKE IT</span>
+            </div>
+          </div>
+
+          <!-- Chapter 2 (22–40%) -->
+          <div class="hero-chapter" id="hero-ch-1">
+            <div class="line-reveal-mask">
+              <h2 class="display-title hero-chapter-title line-reveal-inner">It doesn't need the city's light.</h2>
+            </div>
+          </div>
+
+          <!-- Chapter 3 (50–68%) -->
+          <div class="hero-chapter hero-chapter-ch2" id="hero-ch-2">
+            <!-- Single Line Top Title (Preserved masked line-reveal animation) -->
+            <div class="line-reveal-mask hero-ch2-title-mask">
+              <h2 class="display-title hero-chapter-title hero-ch2-title line-reveal-inner">It brings its own.</h2>
+            </div>
+
+            <!-- Founder Card on Right Side Middle (Matching Image 2 with Rakesh Photo from Image 3) -->
+            <div class="hero-ch2-founder-container">
+              <div class="founder-card" id="founder-card" data-cursor="FOUNDER">
+                <div class="founder-accent-bar"></div>
+                <div class="founder-photo-wrap">
+                  <img src="assets/founder/rakesh.webp" alt="Rakesh Kurapati, Founder & CEO" class="founder-photo" loading="lazy">
+                </div>
+                <div class="founder-details">
+                  <div class="founder-header">
+                    <div class="founder-name-row">
+                      <h3 class="founder-name">Rakesh Kurapati</h3>
+                      <span class="founder-tag">EST. 2002</span>
+                    </div>
+                    <div class="founder-role-row">
+                      <span class="founder-role"><span class="founder-status-dot"></span>FOUNDER &amp; CEO</span>
+                      <span class="founder-studio-badge">HYDERABAD</span>
+                    </div>
+                  </div>
+                  <p class="founder-bio">
+                    Architect of India's biggest instant car modification studio. Driven by one belief: that every machine deserves to be extraordinary.
+                  </p>
+                  <a href="https://instagram.com/rakesh_knv" target="_blank" rel="noopener noreferrer" class="founder-social" data-cursor="VIEW">
+                    <svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <span>@rakesh_knv</span>
+                    <span class="founder-arrow">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter 4 (80–100%): Fasttracks Legacy & Metrics (Matching Image 2) -->
+          <div class="hero-chapter hero-chapter-legacy" id="hero-ch-3">
+            <div class="legacy-container">
+              <!-- Left Column: Copy -->
+              <div class="legacy-copy-col">
+                <span class="legacy-tag">OUR LEGACY</span>
+                <h2 class="display-title legacy-heading">
+                  <span class="legacy-heading-line line-white">25+ YEARS OF</span>
+                  <span class="legacy-heading-line line-red">TRANSFORMING CARS</span>
+                </h2>
+                <div class="legacy-body">
+                  <p class="legacy-p">
+                    Fasttracks Car Care is India's most trusted and most connected car modification studio. Based in Jubilee Hills, Hyderabad, we have built the highest network base of vendors, clients, and Tollywood's finest — all under one roof.
+                  </p>
+                  <p class="legacy-p">
+                    We don't do average. We do legendary. From a full body PPF job to a custom recliner installation in your Vellfire — every transformation that leaves our studio is a statement. 25 years and counting.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right Column: 2x2 Stat Cards Grid -->
+              <div class="legacy-stats-col">
+                <div class="legacy-stats-grid">
+                  <!-- Stat Card 1: 25+ -->
+                  <div class="legacy-stat-card" data-cursor="LEGACY">
+                    <div class="stat-top-bar"></div>
+                    <div class="stat-inner">
+                      <div class="stat-number-wrap">
+                        <span class="stat-number stat-count" data-target="25" data-suffix="+">25+</span>
+                      </div>
+                      <span class="stat-label">YEARS OF EXPERIENCE</span>
+                    </div>
+                  </div>
+
+                  <!-- Stat Card 2: 157K+ -->
+                  <div class="legacy-stat-card" data-cursor="LEGACY">
+                    <div class="stat-top-bar"></div>
+                    <div class="stat-inner">
+                      <div class="stat-number-wrap">
+                        <span class="stat-number stat-count" data-target="157" data-suffix="K+">157K+</span>
+                      </div>
+                      <span class="stat-label">INSTAGRAM FOLLOWERS</span>
+                    </div>
+                  </div>
+
+                  <!-- Stat Card 3: 365 -->
+                  <div class="legacy-stat-card" data-cursor="LEGACY">
+                    <div class="stat-top-bar"></div>
+                    <div class="stat-inner">
+                      <div class="stat-number-wrap">
+                        <span class="stat-number stat-count" data-target="365" data-suffix="">365</span>
+                      </div>
+                      <span class="stat-label">DAYS OPEN EVERY YEAR</span>
+                    </div>
+                  </div>
+
+                  <!-- Stat Card 4: ALL -->
+                  <div class="legacy-stat-card" data-cursor="LEGACY">
+                    <div class="stat-top-bar"></div>
+                    <div class="stat-inner">
+                      <div class="stat-number-wrap">
+                        <span class="stat-number stat-scramble" data-target-text="ALL">ALL</span>
+                      </div>
+                      <span class="stat-label">CERTIFIED TECHNICIANS</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Xenon progress line filling across bottom -->
+        <div class="stage-progress-bar" id="hero-progress-bar"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2 — STATEMENT (Not pinned, 100vh)
+         ======================================================================= -->
+    <section id="statement-section" aria-label="Engineering Statement">
+      <div class="statement-content">
+        <span class="mono-hud statement-label">02 — ENGINEERING</span>
+        <p class="statement-phrase" id="statement-phrase">
+          <!-- Populated by JavaScript into individual words for scroll opacity reveal -->
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3 — DISMANTLE (Pinned, ~350vh)
+         ======================================================================= -->
+    <section id="dismantle-wrapper" class="pinned-section">
+      <div class="sticky-stage" id="dismantle-stage">
+        <canvas id="dismantle-canvas" class="scrolly-canvas"></canvas>
+
+        <div class="dismantle-header">
+          <h2 class="dismantle-title">Look closer.</h2>
+        </div>
+
+        <!-- Technical Callouts (Active after 70% progress) -->
+        <div class="callouts-container" id="callouts-container">
+          <!-- Rendered dynamically from config.js -->
+        </div>
+
+        <!-- Xenon progress line filling across bottom -->
+        <div class="stage-progress-bar" id="dismantle-progress-bar"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4 — LINEUP (Hover accordion, not pinned, 100vh)
+         ======================================================================= -->
+    <section id="lineup" aria-label="Vehicle Lineup">
+      <div class="lineup-header">
+        <span class="mono-hud lineup-label">03 — THE LINEUP</span>
+        <h2 class="lineup-title">Five ways to drive the night.</h2>
+      </div>
+
+      <div class="lineup-floor-line"></div>
+
+      <div class="lineup-accordion" role="region" aria-label="Model Accordion" id="lineup-accordion">
+        <!-- 5 vertical slides generated dynamically from config.js -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5 — ATELIER & RESERVATIONS
+         ======================================================================= -->
+    <section id="reserve" aria-label="Reserve Your Build & Booking">
+      <div class="reserve-container">
+        
+        <!-- Section Header -->
+        <div class="reserve-header">
+          <span class="mono-hud reserve-label">04 — ATELIER &amp; RESERVATIONS</span>
+          <div class="line-reveal-mask">
+            <h2 class="display-title reserve-heading">Drive the night.</h2>
+          </div>
+          <p class="body-text reserve-subtext">
+            From custom carbon aerodynamic fabrication to bespoke luxury recliner lounges — reserve your build slot at Hyderabad's premier automotive studio.
+          </p>
+        </div>
+
+        <!-- 3 Trust Excellence Pillars -->
+        <div class="trust-pillars-grid" role="region" aria-label="Fasttracks Trust Pillars">
+          
+          <!-- Pillar 1 -->
+          <div class="trust-card" data-cursor="TRUST">
+            <div class="trust-card-laser"></div>
+            <div class="trust-card-header">
+              <span class="trust-star" aria-hidden="true">★</span>
+              <span class="trust-badge">FRATERNITY TRUST</span>
+            </div>
+            <h3 class="trust-title">Tollywood's Most Trusted Garage</h3>
+            <p class="trust-desc">
+              From A-list heroes to directors — Hyderabad's film fraternity trusts us with their prized vehicles. The most recognised faces, the most demanding standards.
+            </p>
+            <div class="trust-card-footer">
+              <span class="trust-tech-code">LOC // JUBILEE HILLS</span>
+              <span class="trust-corner-tick"></span>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="trust-card" data-cursor="CERTIFIED">
+            <div class="trust-card-laser"></div>
+            <div class="trust-card-header">
+              <span class="trust-star" aria-hidden="true">★</span>
+              <span class="trust-badge">OEM PRECISION</span>
+            </div>
+            <h3 class="trust-title">100% Certified Technicians</h3>
+            <p class="trust-desc">
+              All brands. All models. Every technician at Fasttracks is trained and certified, ensuring factory-level precision on every job we take on.
+            </p>
+            <div class="trust-card-footer">
+              <span class="trust-tech-code">SPEC // FACTORY GRADE</span>
+              <span class="trust-corner-tick"></span>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="trust-card" data-cursor="365 DAYS">
+            <div class="trust-card-laser"></div>
+            <div class="trust-card-header">
+              <span class="trust-star" aria-hidden="true">★</span>
+              <span class="trust-badge">ZERO DOWNTIME</span>
+            </div>
+            <h3 class="trust-title">Open 365 Days a Year</h3>
+            <p class="trust-desc">
+              Mon–Sat 10AM–9PM · Sunday 10AM–7PM. We're here when you need us — because your car doesn't take a holiday, and neither do we.
+            </p>
+            <div class="trust-card-footer">
+              <span class="trust-tech-code">TIME // ALWAYS ACTIVE</span>
+              <span class="trust-corner-tick"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- How to Book — Simple Process with Moving Progress Tracker -->
+        <div class="booking-process-section" role="region" aria-label="Booking Process">
+          <div class="process-header">
+            <span class="mono-hud process-tag">SIMPLE PROCESS</span>
+            <h3 class="process-title">How to Book</h3>
+          </div>
+
+          <!-- Interactive Telemetry Progress Tracker -->
+          <div class="process-telemetry-bar" aria-hidden="true">
+            <div class="telemetry-line-track">
+              <div class="telemetry-line-fill" id="telemetry-line-fill"></div>
+              <div class="telemetry-photon-pulse"></div>
+            </div>
+            <div class="telemetry-step-indicators">
+              <button type="button" class="telemetry-step is-active" data-step-index="0" data-cursor="STEP 01">
+                <span class="step-indicator-ring"><span class="step-indicator-dot"></span></span>
+                <span class="step-indicator-tag">01 // INITIATE</span>
+              </button>
+              <button type="button" class="telemetry-step" data-step-index="1" data-cursor="STEP 02">
+                <span class="step-indicator-ring"><span class="step-indicator-dot"></span></span>
+                <span class="step-indicator-tag">02 // SPECIFY</span>
+              </button>
+              <button type="button" class="telemetry-step" data-step-index="2" data-cursor="STEP 03">
+                <span class="step-indicator-ring"><span class="step-indicator-dot"></span></span>
+                <span class="step-indicator-tag">03 // CONFIRM</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="process-steps-track">
+            
+            <!-- Step 1 -->
+            <div class="process-step-card is-active-step" data-step-index="0" data-cursor="STEP 01">
+              <div class="step-card-laser"></div>
+              <div class="step-corner-tick"></div>
+              <div class="step-num-wrap">
+                <span class="step-num">01</span>
+                <span class="step-pulse-dot" title="Live WhatsApp Concierge Available"></span>
+              </div>
+              <h4 class="step-title">WhatsApp Us</h4>
+              <p class="step-desc">
+                Send us a message on <a href="https://wa.me/918019065252" target="_blank" rel="noopener noreferrer" class="step-link">+91 80190 65252</a>. We're available 7 days a week.
+              </p>
+              <div class="step-progress-track">
+                <div class="step-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Connector Conduit 1 -->
+            <div class="step-connector" aria-hidden="true">
+              <div class="connector-track">
+                <div class="connector-laser-flow"></div>
+              </div>
+              <span class="connector-chevron">›</span>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="process-step-card" data-step-index="1" data-cursor="STEP 02">
+              <div class="step-card-laser"></div>
+              <div class="step-corner-tick"></div>
+              <div class="step-num-wrap">
+                <span class="step-num">02</span>
+              </div>
+              <h4 class="step-title">Tell Us Your Car &amp; Service</h4>
+              <p class="step-desc">
+                Share your car model and the service you're interested in. We'll guide you with options and pricing.
+              </p>
+              <div class="step-progress-track">
+                <div class="step-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Connector Conduit 2 -->
+            <div class="step-connector" aria-hidden="true">
+              <div class="connector-track">
+                <div class="connector-laser-flow"></div>
+              </div>
+              <span class="connector-chevron">›</span>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="process-step-card" data-step-index="2" data-cursor="STEP 03">
+              <div class="step-card-laser"></div>
+              <div class="step-corner-tick"></div>
+              <div class="step-num-wrap">
+                <span class="step-num">03</span>
+              </div>
+              <h4 class="step-title">Come In / We Advise</h4>
+              <p class="step-desc">
+                Drive in to Jubilee Hills or let us advise you remotely. We'll give you a transparent quote and timeline.
+              </p>
+              <div class="step-progress-track">
+                <div class="step-progress-fill"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Advisory Notice -->
+        <div class="booking-advisory-banner" data-cursor="INFO">
+          <div class="advisory-icon-wrap">
+            <span class="advisory-dot"></span>
+          </div>
+          <p class="advisory-text">
+            We encourage advance booking. Recliner installs require 1 week notice. <span class="advisory-divider">|</span> Walk-ins welcome for most services.
+          </p>
+        </div>
+
+        <!-- Master Booking CTA -->
+        <div class="booking-cta-wrap">
+          <a href="https://wa.me/918019065252" target="_blank" rel="noopener noreferrer" class="master-booking-btn" id="reserve-cta-btn" data-cursor="RESERVE">
+            <span class="booking-btn-tick"></span>
+            <svg class="whatsapp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span class="booking-btn-label">START YOUR BOOKING</span>
+            <span class="booking-btn-arrow">→</span>
+          </a>
+          <span class="booking-direct-hint">DIRECT WHATSAPP CONCIERGE · +91 80190 65252</span>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer id="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <span class="footer-wordmark">FASTTRACK</span>
+        <span class="footer-brand-desc">THE ELECTRIC NIGHT SIGNATURE</span>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <span class="footer-col-title">MODELS</span>
+          <a href="#lineup" class="footer-link" data-cursor="VIEW">GT-E Grand Tourer</a>
+          <a href="#lineup" class="footer-link" data-cursor="VIEW">S Sport Sedan</a>
+          <a href="#lineup" class="footer-link" data-cursor="VIEW">X Coupe SUV</a>
+          <a href="#lineup" class="footer-link" data-cursor="VIEW">R Track Coupe</a>
+          <a href="#lineup" class="footer-link" data-cursor="VIEW">ONE Hypercar</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col-title">TECHNOLOGY</span>
+          <a href="#dismantle-wrapper" class="footer-link" data-cursor="VIEW">Carbon Monocoque</a>
+          <a href="#dismantle-wrapper" class="footer-link" data-cursor="VIEW">110 kWh Architecture</a>
+          <a href="#dismantle-wrapper" class="footer-link" data-cursor="VIEW">Axial-Flux Propulsion</a>
+          <a href="#dismantle-wrapper" class="footer-link" data-cursor="VIEW">Laser Signature</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col-title">COMPANY</span>
+          <a href="#reserve" class="footer-link" data-cursor="RESERVE">Allocations</a>
+          <a href="#" class="footer-link" data-cursor="VIEW">Atelier</a>
+          <a href="#" class="footer-link" data-cursor="VIEW">Press Inquiries</a>
+          <a href="#" class="footer-link" data-cursor="VIEW">Legal & Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOCTIS (FICTIONAL BRAND). ALL RIGHTS RESERVED.</span>
+      <span>ENGINEERED FOR THE TOTAL BLACKOUT.</span>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       FLOATING WHATSAPP CONCIERGE BUTTON (Fixed Bottom-Right Covering AI Watermark)
+       ======================================================================= -->
+  <aside class="floating-whatsapp-container" aria-label="WhatsApp Quick Concierge">
+    <div class="whatsapp-shadow-shield" aria-hidden="true"></div>
+    <a href="https://wa.me/918019065252" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" data-cursor="WHATSAPP" aria-label="Chat on WhatsApp with Fasttracks (+91 80190 65252)">
+      <span class="whatsapp-outer-orbit" aria-hidden="true"></span>
+      <span class="whatsapp-pulse-ring" aria-hidden="true"></span>
+      <span class="whatsapp-status-badge" aria-hidden="true">1</span>
+      <svg class="whatsapp-floating-svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span class="whatsapp-tooltip-pill" aria-hidden="true">
+        <span class="tooltip-dot"></span>
+        <span class="tooltip-text">CONCIERGE · CHAT ON WHATSAPP</span>
+      </span>
+    </a>
+  </aside>
+
+</body>
+
+</html>
