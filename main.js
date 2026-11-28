@@ -209,11 +209,13 @@
       heroImages[i - 1] = img;
     }
   }
-
   function loadRemainingHeroFrames(startIndex, totalHero) {
+    // Start loading dismantle frames immediately in parallel
+    loadDismantleFrames(1, CONFIG.frames.dismantle.count);
+
     let current = startIndex;
     function loadNextBatch() {
-      const batchSize = 6;
+      const batchSize = 20;
       const end = Math.min(current + batchSize, totalHero + 1);
       for (let i = current; i < end; i++) {
         heroImages[i - 1] = preloadSingleFrame('hero', i, () => {
@@ -222,14 +224,7 @@
       }
       current = end;
       if (current <= totalHero) {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadNextBatch);
-        } else {
-          setTimeout(loadNextBatch, 16);
-        }
-      } else {
-        // Once hero complete, load dismantle frames
-        loadDismantleFrames(1, CONFIG.frames.dismantle.count);
+        setTimeout(loadNextBatch, 10);
       }
     }
     loadNextBatch();
@@ -238,7 +233,7 @@
   function loadDismantleFrames(startIndex, totalDismantle) {
     let current = startIndex;
     function loadNextBatch() {
-      const batchSize = 6;
+      const batchSize = 20;
       const end = Math.min(current + batchSize, totalDismantle + 1);
       for (let i = current; i < end; i++) {
         dismantleImages[i - 1] = preloadSingleFrame('dismantle', i, () => {
@@ -247,11 +242,7 @@
       }
       current = end;
       if (current <= totalDismantle) {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadNextBatch);
-        } else {
-          setTimeout(loadNextBatch, 16);
-        }
+        setTimeout(loadNextBatch, 10);
       }
     }
     loadNextBatch();
