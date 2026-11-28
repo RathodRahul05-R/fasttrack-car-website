@@ -2733,6 +2733,112 @@ button:focus-visible {
   font-size: 10px;
   letter-spacing: 0.12em;
   color: var(--fog);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Footer Designed and Developed by Autofy.ai Highlight Badge */
+.footer-middle-highlight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-designed-label {
+  font-family: var(--font-hud);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--fog);
+  text-transform: uppercase;
+}
+
+.footer-autofy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background-color: #11141B;
+  border: 1px solid rgba(207, 227, 255, 0.32);
+  color: var(--bone);
+  font-family: var(--font-hud);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 16px rgba(207, 227, 255, 0.08);
+  transition: all 0.3s var(--ease-out);
+}
+
+/* Precision laser hairline across top on hover */
+.footer-autofy-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--xenon);
+  transition: width 0.4s var(--ease-out);
+}
+
+.footer-autofy-badge:hover::before {
+  width: 100%;
+}
+
+.autofy-sparkle-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #25D366;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.85);
+  animation: autofyPulse 2s infinite ease-in-out;
+}
+
+@keyframes autofyPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(37, 211, 102, 1);
+  }
+}
+
+.autofy-logo-text {
+  color: #FFFFFF;
+  letter-spacing: 0.12em;
+  transition: color 0.25s ease;
+}
+
+.autofy-arrow-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--xenon);
+  transition: transform 0.25s var(--ease-out), color 0.25s ease;
+}
+
+.footer-autofy-badge:hover {
+  background-color: #171B26;
+  border-color: var(--xenon);
+  box-shadow: 0 4px 24px rgba(207, 227, 255, 0.25), 0 0 12px rgba(37, 211, 102, 0.25);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.footer-autofy-badge:hover .autofy-arrow-icon {
+  transform: translate(2px, -2px);
+  color: #FFFFFF;
+}
+
+.footer-autofy-badge:hover .autofy-logo-text {
+  color: var(--xenon);
 }
 
 /* ==========================================================================
@@ -3341,9 +3447,15 @@ button:focus-visible {
 
   .footer-bottom {
     flex-direction: column;
-    gap: 12px;
-    align-items: flex-start;
+    gap: 16px;
+    align-items: center;
+    text-align: center;
     font-size: 9px;
+  }
+
+  .footer-middle-highlight {
+    order: -1;
+    margin-bottom: 6px;
   }
 
   /* Floating WhatsApp Button on Mobile */
