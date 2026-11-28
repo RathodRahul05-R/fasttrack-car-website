@@ -366,6 +366,15 @@
       return `transform: translate(${x > 0 ? 55 : -140}px, ${y - 12}px);`;
     }
 
+    // Render loop state (must be declared BEFORE resizeCanvases runs)
+    let heroCurrentFrame = 0;
+    let heroTargetFrame = 0;
+    let heroLastDrawn = -1;
+
+    let dismantleCurrentFrame = 0;
+    let dismantleTargetFrame = 0;
+    let dismantleLastDrawn = -1;
+
     // Canvas Resize handler with devicePixelRatio (capped at 2)
     function resizeCanvases() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -392,15 +401,6 @@
       setTimeout(resizeCanvases, 100);
     });
     resizeCanvases();
-
-    // Render loop state
-    let heroCurrentFrame = 0;
-    let heroTargetFrame = 0;
-    let heroLastDrawn = -1;
-
-    let dismantleCurrentFrame = 0;
-    let dismantleTargetFrame = 0;
-    let dismantleLastDrawn = -1;
 
     // Fasttracks Legacy Stats Counting Animation
     let legacyAnimationTriggered = false;
