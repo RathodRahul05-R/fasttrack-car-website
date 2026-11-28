@@ -1293,36 +1293,40 @@ button:focus-visible {
     left: 16px !important;
     right: 16px !important;
     width: auto !important;
-    max-height: 84vh;
-    overflow-y: auto;
-    padding-bottom: 70px;
+    max-height: none !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    padding-bottom: 24px;
   }
 
   .legacy-container {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+    pointer-events: none !important;
   }
 
   .legacy-heading-line {
-    font-size: clamp(22px, 6vw, 32px);
+    font-size: clamp(20px, 5.5vw, 28px);
   }
 
   .legacy-body {
-    margin-top: 14px;
-    gap: 10px;
+    margin-top: 10px;
+    gap: 8px;
   }
 
   .legacy-p {
-    font-size: 12.5px;
-    line-height: 1.55;
+    font-size: 11.5px;
+    line-height: 1.5;
   }
 
   .legacy-stats-grid {
     gap: 10px;
+    pointer-events: none !important;
   }
 
   .legacy-stat-card {
-    padding: 16px 10px;
+    padding: 12px 10px;
+    pointer-events: none !important;
   }
 
   .stat-number-wrap {
@@ -1794,28 +1798,14 @@ button:focus-visible {
 .slide-controls-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-top: 8px;
 }
 
-/* 4 Solid Square Swatches: 12px flat colours, active has 1px bone outline */
-.swatches-row {
-  display: flex;
-  gap: 8px;
-}
-
+/* Color swatches removed across all screen sizes (mobile and desktop) */
+.swatches-row,
 .swatch-btn {
-  width: 12px;
-  height: 12px;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.swatch-btn.is-active {
-  outline: 1px solid var(--bone);
-  outline-offset: 2px;
+  display: none !important;
 }
 
 .configure-link {
@@ -3467,15 +3457,6 @@ button:focus-visible {
     font-size: 11px;
   }
 
-  .swatch-btn {
-    width: 14px;
-    height: 14px;
-  }
-
-  .swatches-row {
-    gap: 10px;
-  }
-
   .trust-card {
     padding: 20px 16px;
   }
@@ -3548,12 +3529,6 @@ button:focus-visible {
     transform: scale(0.97);
     filter: brightness(1.12);
     transition: transform 0.1s ease;
-  }
-
-  .swatch-btn {
-    padding: 6px;
-    min-width: 28px;
-    min-height: 28px;
   }
 
   /* Safe tap targets */

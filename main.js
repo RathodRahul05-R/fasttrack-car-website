@@ -157,19 +157,18 @@
 
   function preloadSingleFrame(type, index, callback) {
     const img = new Image();
+    let handled = false;
+    function onDone() {
+      if (handled) return;
+      handled = true;
+      if (callback) callback(img, index);
+    }
+    img.onload = onDone;
+    img.onerror = onDone;
     const path = getFramePath(type, index);
     img.src = path;
-
-    if (img.decode) {
-      img.decode().then(() => {
-        if (callback) callback(img, index);
-      }).catch(() => {
-        img.onload = () => { if (callback) callback(img, index); };
-        img.onerror = () => { if (callback) callback(img, index); };
-      });
-    } else {
-      img.onload = () => { if (callback) callback(img, index); };
-      img.onerror = () => { if (callback) callback(img, index); };
+    if (img.complete && img.naturalWidth > 0) {
+      onDone();
     }
     return img;
   }
@@ -209,40 +208,47 @@
       heroImages[i - 1] = img;
     }
   }
+
   function loadRemainingHeroFrames(startIndex, totalHero) {
-    // Start loading dismantle frames immediately in parallel
-    loadDismantleFrames(1, CONFIG.frames.dismantle.count);
+    // Immediately preload and paint frame 1 of dismantle so dismantle canvas is never blank
+    dismantleImages[0] = preloadSingleFrame('dismantle', 1, (img) => {
+      dismantleFramesLoaded++;
+      const dismantleCanvas = document.getElementById('dismantle-canvas');
+      if (dismantleCanvas) {
+        const dismantleCtx = dismantleCanvas.getContext('2d');
+        drawCanvasImage(dismantleCtx, dismantleCanvas, img);
+      }
+    });
 
-    let current = startIndex;
-    function loadNextBatch() {
-      const batchSize = 20;
-      const end = Math.min(current + batchSize, totalHero + 1);
-      for (let i = current; i < end; i++) {
-        heroImages[i - 1] = preloadSingleFrame('hero', i, () => {
-          heroFramesLoaded++;
-        });
-      }
-      current = end;
-      if (current <= totalHero) {
-        setTimeout(loadNextBatch, 10);
-      }
-    }
-    loadNextBatch();
-  }
+    let currentHero = startIndex;
+    let currentDismantle = 2;
+    const totalDismantle = CONFIG.frames.dismantle.count;
 
-  function loadDismantleFrames(startIndex, totalDismantle) {
-    let current = startIndex;
     function loadNextBatch() {
-      const batchSize = 20;
-      const end = Math.min(current + batchSize, totalDismantle + 1);
-      for (let i = current; i < end; i++) {
-        dismantleImages[i - 1] = preloadSingleFrame('dismantle', i, () => {
-          dismantleFramesLoaded++;
-        });
+      // Load hero frames in smooth batches of 15
+      if (currentHero <= totalHero) {
+        const endHero = Math.min(currentHero + 15, totalHero + 1);
+        for (let i = currentHero; i < endHero; i++) {
+          heroImages[i - 1] = preloadSingleFrame('hero', i, () => {
+            heroFramesLoaded++;
+          });
+        }
+        currentHero = endHero;
       }
-      current = end;
-      if (current <= totalDismantle) {
-        setTimeout(loadNextBatch, 10);
+
+      // Concurrently load dismantle frames in smooth batches of 10
+      if (currentDismantle <= totalDismantle) {
+        const endDismantle = Math.min(currentDismantle + 10, totalDismantle + 1);
+        for (let i = currentDismantle; i < endDismantle; i++) {
+          dismantleImages[i - 1] = preloadSingleFrame('dismantle', i, () => {
+            dismantleFramesLoaded++;
+          });
+        }
+        currentDismantle = endDismantle;
+      }
+
+      if (currentHero <= totalHero || currentDismantle <= totalDismantle) {
+        setTimeout(loadNextBatch, 25);
       }
     }
     loadNextBatch();
@@ -476,9 +482,11 @@
 
         const roundedHeroFrame = Math.round(heroCurrentFrame);
         if (roundedHeroFrame !== heroLastDrawn) {
-          heroLastDrawn = roundedHeroFrame;
           const imgToDraw = getNearestLoadedFrame(heroImages, roundedHeroFrame, CONFIG.frames.hero.count);
-          drawCanvasImage(heroCtx, heroCanvas, imgToDraw);
+          if (imgToDraw && imgToDraw.complete && imgToDraw.naturalWidth > 0) {
+            heroLastDrawn = roundedHeroFrame;
+            drawCanvasImage(heroCtx, heroCanvas, imgToDraw);
+          }
         }
 
         // Hero Progress Bar
@@ -544,9 +552,11 @@
 
         const roundedDismantleFrame = Math.round(dismantleCurrentFrame);
         if (roundedDismantleFrame !== dismantleLastDrawn) {
-          dismantleLastDrawn = roundedDismantleFrame;
           const imgToDraw = getNearestLoadedFrame(dismantleImages, roundedDismantleFrame, CONFIG.frames.dismantle.count);
-          drawCanvasImage(dismantleCtx, dismantleCanvas, imgToDraw);
+          if (imgToDraw && imgToDraw.complete && imgToDraw.naturalWidth > 0) {
+            dismantleLastDrawn = roundedDismantleFrame;
+            drawCanvasImage(dismantleCtx, dismantleCanvas, imgToDraw);
+          }
         }
 
         // Dismantle Progress Bar
@@ -626,15 +636,6 @@
       slide.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       slide.setAttribute('aria-label', `${car.fullName} details`);
 
-      // Swatches HTML
-      const swatchesHtml = car.colors.map((color, cIdx) => `
-        <button class="swatch-btn ${cIdx === car.defaultColorIndex ? 'is-active' : ''}"
-                style="background-color: ${color};"
-                data-color="${color}"
-                aria-label="Color option ${cIdx + 1}"
-                tabindex="0"></button>
-      `).join('');
-
       slide.innerHTML = `
         <!-- Background crop for closed state -->
         <div class="slide-bg-image-wrapper">
@@ -676,9 +677,6 @@
             </div>
 
             <div class="slide-controls-row">
-              <div class="swatches-row" aria-label="Color choices">
-                ${swatchesHtml}
-              </div>
               <a href="#reserve" class="configure-link" data-cursor="RESERVE">Configure →</a>
             </div>
           </div>
@@ -715,7 +713,7 @@
 
       // Tap / click for mobile and focus
       slide.addEventListener('click', (e) => {
-        if (e.target.closest('.swatch-btn') || e.target.closest('.configure-link')) return;
+        if (e.target.closest('.configure-link')) return;
         openSlide(slide);
       });
 
@@ -736,16 +734,6 @@
           e.preventDefault();
           openSlide(slide);
         }
-      });
-
-      // Swatch button interaction
-      const swatches = slide.querySelectorAll('.swatch-btn');
-      swatches.forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          swatches.forEach(b => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-        });
       });
     });
 

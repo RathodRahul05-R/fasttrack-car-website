@@ -23,7 +23,7 @@ const CONFIG = {
 
   // Hero Scrollytelling Chapters & HUD Telemetry
   hero: {
-    fadeToBlackStart: 0.85, // Canvas smoothly fades to solid black for the Legacy section
+    fadeToBlackStart: 0.97, // Canvas smoothly transitions to solid black only at the very end of hero
     hud: {
       maxSpeed: 118,      // km/h
       maxDistance: 4.2    // km
