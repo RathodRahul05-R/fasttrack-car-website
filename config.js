@@ -11,7 +11,7 @@ const CONFIG = {
       desktopPath: 'assets/frames/hero/frame_{index}.webp',
       mobilePath: 'assets/frames/hero-mobile/frame_{index}.webp',
       wrapperHeight: '600vh',
-      mobileWrapperHeight: '250vh',
+      mobileWrapperHeight: '220vh',
       initialPreloadCount: 40
     },
     dismantle: {
@@ -19,7 +19,7 @@ const CONFIG = {
       desktopPath: 'assets/frames/dismantle/frame_{index}.webp',
       mobilePath: 'assets/frames/dismantle-mobile/frame_{index}.webp',
       wrapperHeight: '350vh',
-      mobileWrapperHeight: '180vh'
+      mobileWrapperHeight: '160vh'
     }
   },
 
@@ -56,7 +56,7 @@ const CONFIG = {
       {
         id: 'c4',
         index: '04/04',
-        range: [0.80, 1.00],
+        range: [0.75, 1.00],
         title: 'OUR LEGACY',
         subtitle: '25+ Years of Transforming Cars'
       }

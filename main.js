@@ -210,15 +210,17 @@
   }
 
   function loadRemainingHeroFrames(startIndex, totalHero) {
-    // Immediately preload the initial batch of dismantle frames so the car renders seamlessly
-    const initialDismantleBatch = Math.min(25, CONFIG.frames.dismantle.count);
+    const mobile = isMobile();
+
+    // Immediately preload the initial batch of dismantle frames so the second car renders seamlessly
+    const initialDismantleBatch = Math.min(mobile ? 35 : 25, CONFIG.frames.dismantle.count);
     for (let d = 1; d <= initialDismantleBatch; d++) {
       dismantleImages[d - 1] = preloadSingleFrame('dismantle', d, (img, idx) => {
         dismantleFramesLoaded++;
         if (idx === 1) {
           const dismantleCanvas = document.getElementById('dismantle-canvas');
           if (dismantleCanvas) {
-            const dismantleCtx = dismantleCanvas.getContext('2d');
+            const dismantleCtx = dismantleCanvas.getContext('2d', { alpha: false });
             drawCanvasImage(dismantleCtx, dismantleCanvas, img);
           }
         }
@@ -228,11 +230,14 @@
     let currentHero = startIndex;
     let currentDismantle = initialDismantleBatch + 1;
     const totalDismantle = CONFIG.frames.dismantle.count;
+    const heroBatchSize = mobile ? 8 : 15;
+    const dismantleBatchSize = mobile ? 6 : 10;
+    const batchInterval = mobile ? 50 : 25;
 
     function loadNextBatch() {
-      // Load hero frames in smooth batches of 15
+      // Load hero frames in smooth batches
       if (currentHero <= totalHero) {
-        const endHero = Math.min(currentHero + 15, totalHero + 1);
+        const endHero = Math.min(currentHero + heroBatchSize, totalHero + 1);
         for (let i = currentHero; i < endHero; i++) {
           heroImages[i - 1] = preloadSingleFrame('hero', i, () => {
             heroFramesLoaded++;
@@ -241,9 +246,9 @@
         currentHero = endHero;
       }
 
-      // Concurrently load dismantle frames in smooth batches of 10
+      // Concurrently load dismantle frames in smooth batches
       if (currentDismantle <= totalDismantle) {
-        const endDismantle = Math.min(currentDismantle + 10, totalDismantle + 1);
+        const endDismantle = Math.min(currentDismantle + dismantleBatchSize, totalDismantle + 1);
         for (let i = currentDismantle; i < endDismantle; i++) {
           dismantleImages[i - 1] = preloadSingleFrame('dismantle', i, () => {
             dismantleFramesLoaded++;
@@ -253,7 +258,7 @@
       }
 
       if (currentHero <= totalHero || currentDismantle <= totalDismantle) {
-        setTimeout(loadNextBatch, 25);
+        setTimeout(loadNextBatch, batchInterval);
       }
     }
     loadNextBatch();
@@ -319,7 +324,7 @@
     // Hero Elements
     const heroWrapper = document.getElementById('hero-wrapper');
     const heroCanvas = document.getElementById('hero-canvas');
-    const heroCtx = heroCanvas.getContext('2d');
+    const heroCtx = heroCanvas.getContext('2d', { alpha: false });
     const heroProgressBar = document.getElementById('hero-progress-bar');
     const heroOverlay = document.getElementById('hero-canvas-overlay');
     const hudChapter = document.getElementById('hud-chapter');
@@ -329,7 +334,7 @@
     // Dismantle Elements
     const dismantleWrapper = document.getElementById('dismantle-wrapper');
     const dismantleCanvas = document.getElementById('dismantle-canvas');
-    const dismantleCtx = dismantleCanvas.getContext('2d');
+    const dismantleCtx = dismantleCanvas.getContext('2d', { alpha: false });
     const dismantleProgressBar = document.getElementById('dismantle-progress-bar');
     const calloutsContainer = document.getElementById('callouts-container');
 
@@ -337,10 +342,10 @@
     function applyWrapperHeights() {
       const mobile = isMobile();
       if (heroWrapper) {
-        heroWrapper.style.height = mobile ? (CONFIG.frames.hero.mobileWrapperHeight || '400vh') : CONFIG.frames.hero.wrapperHeight;
+        heroWrapper.style.height = mobile ? (CONFIG.frames.hero.mobileWrapperHeight || '220vh') : CONFIG.frames.hero.wrapperHeight;
       }
       if (dismantleWrapper) {
-        dismantleWrapper.style.height = mobile ? (CONFIG.frames.dismantle.mobileWrapperHeight || '260vh') : CONFIG.frames.dismantle.wrapperHeight;
+        dismantleWrapper.style.height = mobile ? (CONFIG.frames.dismantle.mobileWrapperHeight || '160vh') : CONFIG.frames.dismantle.wrapperHeight;
       }
     }
     applyWrapperHeights();
@@ -549,7 +554,7 @@
         }
         if (hudChapter) {
           let currentChapter = '01/04';
-          if (heroProgress >= 0.80) currentChapter = '04/04';
+          if (heroProgress >= 0.75) currentChapter = '04/04';
           else if (heroProgress >= 0.50) currentChapter = '03/04';
           else if (heroProgress >= 0.22) currentChapter = '02/04';
           hudChapter.textContent = currentChapter;

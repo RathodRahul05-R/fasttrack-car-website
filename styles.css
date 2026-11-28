@@ -400,6 +400,14 @@ button:focus-visible {
   width: 100%;
 }
 
+#hero-wrapper {
+  height: 600vh;
+}
+
+#dismantle-wrapper {
+  height: 350vh;
+}
+
 .sticky-stage {
   position: sticky;
   top: 0;
@@ -418,6 +426,9 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   display: block;
+  will-change: transform;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 /* 1px Xenon progress line filling across bottom of pinned section */
@@ -1277,6 +1288,16 @@ button:focus-visible {
 }
 
 @media (max-width: 768px) {
+  #hero-wrapper {
+    height: 220vh !important;
+    touch-action: pan-y !important;
+  }
+
+  #dismantle-wrapper {
+    height: 160vh !important;
+    touch-action: pan-y !important;
+  }
+
   .hero-ch2-title {
     white-space: normal !important;
     font-size: clamp(24px, 6vw, 36px) !important;
@@ -3358,8 +3379,8 @@ button:focus-visible {
 
   /* Statement Section on Mobile: Compact & Fast Smooth Transition */
   #statement-section {
-    min-height: 22vh !important;
-    padding: 30px 18px !important;
+    min-height: 16vh !important;
+    padding: 20px 18px !important;
   }
 
   .statement-content {
