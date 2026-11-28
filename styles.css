@@ -3356,15 +3356,19 @@ button:focus-visible {
     line-height: 1.35;
   }
 
-  /* Statement Section */
+  /* Statement Section on Mobile: Compact & Fast Smooth Transition */
   #statement-section {
-    min-height: 60vh !important;
-    padding: 60px 20px !important;
+    min-height: 22vh !important;
+    padding: 30px 18px !important;
+  }
+
+  .statement-content {
+    gap: 14px !important;
   }
 
   .statement-phrase {
-    font-size: clamp(26px, 6.5vw, 44px);
-    line-height: 1.18;
+    font-size: clamp(20px, 5.2vw, 32px) !important;
+    line-height: 1.25 !important;
   }
 
   /* Lineup Section on Mobile */

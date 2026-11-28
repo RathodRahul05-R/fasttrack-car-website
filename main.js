@@ -211,7 +211,7 @@
 
   function loadRemainingHeroFrames(startIndex, totalHero) {
     // Immediately preload the initial batch of dismantle frames so the car renders seamlessly
-    const initialDismantleBatch = Math.min(15, CONFIG.frames.dismantle.count);
+    const initialDismantleBatch = Math.min(25, CONFIG.frames.dismantle.count);
     for (let d = 1; d <= initialDismantleBatch; d++) {
       dismantleImages[d - 1] = preloadSingleFrame('dismantle', d, (img, idx) => {
         dismantleFramesLoaded++;
@@ -492,7 +492,8 @@
         const heroProgress = Math.max(0, Math.min(1, -rect.top / (scrollDistance || 1)));
 
         heroTargetFrame = Math.round(heroProgress * (CONFIG.frames.hero.count - 1));
-        heroCurrentFrame += (heroTargetFrame - heroCurrentFrame) * CONFIG.motion.canvasLerp;
+        const heroLerp = isMobile() ? 0.35 : CONFIG.motion.canvasLerp;
+        heroCurrentFrame += (heroTargetFrame - heroCurrentFrame) * heroLerp;
 
         const roundedHeroFrame = Math.round(heroCurrentFrame);
         if (roundedHeroFrame !== heroLastDrawn) {
@@ -562,7 +563,8 @@
         const dismantleProgress = Math.max(0, Math.min(1, -rect.top / (scrollDistance || 1)));
 
         dismantleTargetFrame = Math.round(dismantleProgress * (CONFIG.frames.dismantle.count - 1));
-        dismantleCurrentFrame += (dismantleTargetFrame - dismantleCurrentFrame) * CONFIG.motion.canvasLerp;
+        const dismantleLerp = isMobile() ? 0.35 : CONFIG.motion.canvasLerp;
+        dismantleCurrentFrame += (dismantleTargetFrame - dismantleCurrentFrame) * dismantleLerp;
 
         const roundedDismantleFrame = Math.round(dismantleCurrentFrame);
         if (roundedDismantleFrame !== dismantleLastDrawn) {
