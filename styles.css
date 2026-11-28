@@ -1283,12 +1283,13 @@ button:focus-visible {
   }
 
   .hero-ch2-founder-container {
-    justify-content: flex-start;
+    justify-content: center;
     margin-top: auto;
   }
 
-  .hero-chapter-legacy {
-    top: 8vh !important;
+  .hero-chapter-legacy,
+  .hero-chapter-legacy.is-active {
+    top: 6vh !important;
     transform: none !important;
     left: 16px !important;
     right: 16px !important;
@@ -1297,12 +1298,21 @@ button:focus-visible {
     overflow: visible !important;
     pointer-events: none !important;
     padding-bottom: 24px;
+    touch-action: pan-y !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
   }
 
   .legacy-container {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
     pointer-events: none !important;
+    touch-action: pan-y !important;
+  }
+
+  .legacy-copy-col {
+    pointer-events: none !important;
+    touch-action: pan-y !important;
   }
 
   .legacy-heading-line {
@@ -1310,23 +1320,32 @@ button:focus-visible {
   }
 
   .legacy-body {
-    margin-top: 10px;
-    gap: 8px;
+    margin-top: 8px;
+    gap: 6px;
+    pointer-events: none !important;
   }
 
   .legacy-p {
     font-size: 11.5px;
-    line-height: 1.5;
+    line-height: 1.45;
+    pointer-events: none !important;
+  }
+
+  .legacy-stats-col {
+    pointer-events: none !important;
+    touch-action: pan-y !important;
   }
 
   .legacy-stats-grid {
     gap: 10px;
     pointer-events: none !important;
+    touch-action: pan-y !important;
   }
 
   .legacy-stat-card {
     padding: 12px 10px;
     pointer-events: none !important;
+    touch-action: pan-y !important;
   }
 
   .stat-number-wrap {
@@ -1804,8 +1823,21 @@ button:focus-visible {
 
 /* Color swatches removed across all screen sizes (mobile and desktop) */
 .swatches-row,
-.swatch-btn {
+.swatch-btn,
+.slide-swatches,
+[class*="swatch"],
+[class*="color-swatch"],
+[class*="color-select"],
+[class*="color-box"] {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
 }
 
 .configure-link {
@@ -3150,22 +3182,22 @@ button:focus-visible {
 
   /* Chapter 3 Single-Line Heading & Founder Card */
   .hero-chapter-ch2 {
-    top: 68px !important;
-    bottom: 22px !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: auto !important;
-    height: calc(100% - 90px) !important;
-    max-height: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    pointer-events: none;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    pointer-events: none !important;
     z-index: 45;
   }
 
   .hero-ch2-title-mask {
-    flex-shrink: 0;
+    position: absolute !important;
+    top: 72px !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    pointer-events: none !important;
   }
 
   .hero-ch2-title {
@@ -3174,20 +3206,24 @@ button:focus-visible {
     line-height: 1.15 !important;
   }
 
-  /* Keep Box Container in Down Side on Mobile Screen */
+  /* Keep Box Container firmly anchored in Down Side on Mobile Screen */
   .hero-ch2-founder-container {
-    justify-content: flex-start !important;
-    margin-top: auto !important;
-    margin-bottom: 0 !important;
-    width: 100% !important;
+    position: absolute !important;
+    bottom: 50px !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    margin: 0 !important;
     display: flex !important;
+    justify-content: center !important;
     pointer-events: auto !important;
     z-index: 45;
   }
 
   .hero-ch2-founder-container .founder-card {
-    width: 100%;
-    max-width: 100%;
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
   }
 
   .founder-card {
@@ -3322,7 +3358,8 @@ button:focus-visible {
 
   /* Statement Section */
   #statement-section {
-    padding: 70px 20px;
+    min-height: 60vh !important;
+    padding: 60px 20px !important;
   }
 
   .statement-phrase {
@@ -3486,9 +3523,8 @@ button:focus-visible {
 
 /* Compact Smartphones (<= 480px, e.g. iPhone SE, 13 Mini, Galaxy S) */
 @media (max-width: 480px) {
-  .hero-chapter-ch2 {
-    top: 58px !important;
-    bottom: 16px !important;
+  .hero-ch2-founder-container {
+    bottom: 42px !important;
     left: 12px !important;
     right: 12px !important;
   }

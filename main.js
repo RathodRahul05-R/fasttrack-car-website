@@ -210,18 +210,23 @@
   }
 
   function loadRemainingHeroFrames(startIndex, totalHero) {
-    // Immediately preload and paint frame 1 of dismantle so dismantle canvas is never blank
-    dismantleImages[0] = preloadSingleFrame('dismantle', 1, (img) => {
-      dismantleFramesLoaded++;
-      const dismantleCanvas = document.getElementById('dismantle-canvas');
-      if (dismantleCanvas) {
-        const dismantleCtx = dismantleCanvas.getContext('2d');
-        drawCanvasImage(dismantleCtx, dismantleCanvas, img);
-      }
-    });
+    // Immediately preload the initial batch of dismantle frames so the car renders seamlessly
+    const initialDismantleBatch = Math.min(15, CONFIG.frames.dismantle.count);
+    for (let d = 1; d <= initialDismantleBatch; d++) {
+      dismantleImages[d - 1] = preloadSingleFrame('dismantle', d, (img, idx) => {
+        dismantleFramesLoaded++;
+        if (idx === 1) {
+          const dismantleCanvas = document.getElementById('dismantle-canvas');
+          if (dismantleCanvas) {
+            const dismantleCtx = dismantleCanvas.getContext('2d');
+            drawCanvasImage(dismantleCtx, dismantleCanvas, img);
+          }
+        }
+      });
+    }
 
     let currentHero = startIndex;
-    let currentDismantle = 2;
+    let currentDismantle = initialDismantleBatch + 1;
     const totalDismantle = CONFIG.frames.dismantle.count;
 
     function loadNextBatch() {
@@ -328,9 +333,18 @@
     const dismantleProgressBar = document.getElementById('dismantle-progress-bar');
     const calloutsContainer = document.getElementById('callouts-container');
 
-    // Set wrapper heights from config
-    if (heroWrapper) heroWrapper.style.height = CONFIG.frames.hero.wrapperHeight;
-    if (dismantleWrapper) dismantleWrapper.style.height = CONFIG.frames.dismantle.wrapperHeight;
+    // Set wrapper heights from config (responsive for mobile & desktop)
+    function applyWrapperHeights() {
+      const mobile = isMobile();
+      if (heroWrapper) {
+        heroWrapper.style.height = mobile ? (CONFIG.frames.hero.mobileWrapperHeight || '400vh') : CONFIG.frames.hero.wrapperHeight;
+      }
+      if (dismantleWrapper) {
+        dismantleWrapper.style.height = mobile ? (CONFIG.frames.dismantle.mobileWrapperHeight || '260vh') : CONFIG.frames.dismantle.wrapperHeight;
+      }
+    }
+    applyWrapperHeights();
+    window.addEventListener('resize', applyWrapperHeights);
 
     // Build Dismantle Callouts in DOM
     if (calloutsContainer) {
@@ -602,12 +616,13 @@
       const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.5)));
 
       const totalWords = wordEls.length;
+      const baseOpacity = isMobile() ? 0.35 : 0.15;
       wordEls.forEach((el, idx) => {
         const wordThreshold = (idx + 0.5) / totalWords;
         if (progress >= wordThreshold) {
           el.style.opacity = '1';
         } else {
-          el.style.opacity = '0.15';
+          el.style.opacity = String(baseOpacity);
         }
       });
     }

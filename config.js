@@ -11,13 +11,15 @@ const CONFIG = {
       desktopPath: 'assets/frames/hero/frame_{index}.webp',
       mobilePath: 'assets/frames/hero-mobile/frame_{index}.webp',
       wrapperHeight: '600vh',
+      mobileWrapperHeight: '400vh',
       initialPreloadCount: 40
     },
     dismantle: {
       count: 199,
       desktopPath: 'assets/frames/dismantle/frame_{index}.webp',
       mobilePath: 'assets/frames/dismantle-mobile/frame_{index}.webp',
-      wrapperHeight: '350vh'
+      wrapperHeight: '350vh',
+      mobileWrapperHeight: '260vh'
     }
   },
 
